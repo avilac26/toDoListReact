@@ -1,0 +1,74 @@
+ import React, { useState } from "react";
+ import Todo from "./todo";
+ import './todoApp.css';
+ 
+function TodoApp(){
+
+    const [title, setTitle] = useState("");
+    const [todos, setTodos] = useState([]);
+
+    function handleChange(event){
+        const value = event.target.value;
+        setTitle(value);
+    }
+
+    function handleSubmit(e){
+        e.preventDefault();
+        const newTodo = {
+            id: crypto.randomUUID(),
+            title: title,
+            completed: false
+        };
+        
+        const temp = [... todos];
+        temp.unshift(newTodo)
+        setTodos(temp)
+        setTitle("");
+    }
+
+    function handleUpdate(id, value) {
+        setTodos(
+            todos.map(item =>
+            item.id === id
+                ? { ...item, title: value }
+                : item
+            )
+        );
+    }
+
+    function handleDelete(id){
+        const temp = todos.filter(item => item.id != id);
+        setTodos(temp);
+    }
+
+    return(
+        <div className="appContainer">
+            <h1 className="mainTitle">To do list</h1>
+            <div className="todoContainer">
+                <form className="todoCreateForm">
+                    <input onChange={handleChange} 
+                    className="todoInput" 
+                    value={title}
+                    />
+                    <input onClick={handleSubmit} 
+                    type="submit" 
+                    value={"Create todo"} 
+                    className="buttonCreate" 
+                    />
+                </form>
+                <div className="todosContainer">
+                    {
+                        todos.map(item => (
+                            <Todo key={item.id} item={item} onUpdate={handleUpdate} onDelete={handleDelete} />
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+    ) 
+ }
+
+
+
+
+ export default TodoApp;
